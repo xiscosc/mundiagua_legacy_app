@@ -344,7 +344,7 @@ export function RepairDetailPage(props: { doc: RepairDoc }) {
 						<div class="flex items-center space-x-3">
 							<a
 								href={`/repairs/${r.kind}/${r.id}/quote-repairs`}
-								class="inline-flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+								class="inline-flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
 							>
 								<Icon name="FileText" size={16} />
 								<span>Ver Presupuestos</span>
@@ -483,7 +483,7 @@ export function RepairQuotesPage(props: { doc: RepairDoc; users: UsersDoc }) {
 					return (
 						<a
 							href={`/quote-repairs/${q.id}`}
-							class={`block ${card} hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer`}
+							class={`block ${card} cursor-pointer`}
 						>
 							<div class="flex items-start justify-between">
 								<div class="flex-1">
@@ -537,7 +537,7 @@ export function RepairQuotesPage(props: { doc: RepairDoc; users: UsersDoc }) {
 									)}
 								</div>
 								<div class="flex items-center space-x-2">
-									<span class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+									<span class="p-2 rounded-lg hover:bg-gray-100">
 										<Icon name="Eye" size={16} class="text-gray-600" />
 									</span>
 								</div>
@@ -546,7 +546,7 @@ export function RepairQuotesPage(props: { doc: RepairDoc; users: UsersDoc }) {
 					);
 				})}
 				{n === 0 && (
-					<div class="bg-white rounded-xl shadow-lg border border-gray-100 p-12 text-center">
+					<div class="bg-white rounded-xl border border-gray-100 p-12 text-center">
 						<Icon name="FileText" size={48} class="text-gray-400 mx-auto mb-4" />
 						<h3 class="text-lg font-medium text-gray-900 mb-2">No hay presupuestos</h3>
 						<p class="text-gray-600">No se encontraron presupuestos para esta reparación.</p>
@@ -830,11 +830,11 @@ export function NotFoundPage(props: { back: string; message: string }) {
 	return (
 		<div class="max-w-7xl mx-auto">
 			<div class="flex items-center space-x-4 mb-8">
-				<a href={props.back} class="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Volver">
+				<a href={props.back} class="p-2 rounded-lg hover:bg-gray-100" aria-label="Volver">
 					<Icon name="ArrowLeft" size={20} class="text-gray-600" />
 				</a>
 			</div>
-			<div class="bg-white rounded-xl shadow-lg border border-red-200 bg-red-50 p-6">
+			<div class="bg-white rounded-xl border border-red-200 bg-red-50 p-6">
 				<div class="flex items-center space-x-3">
 					<Icon name="CircleAlert" size={20} class="text-red-500" />
 					<p class="text-red-700">{props.message}</p>

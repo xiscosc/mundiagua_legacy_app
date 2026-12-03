@@ -4,7 +4,7 @@ import { Icon, type IconName } from './icons.tsx';
 
 export const badge = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium';
 export const badgeLg = 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium';
-export const card = 'bg-white rounded-xl shadow-lg border border-gray-100 p-6';
+export const card = 'bg-white rounded-xl border border-gray-100 p-6';
 export const label = 'block text-sm font-medium text-gray-700 mb-2';
 
 export function interventionStatusColor(status: string): string {
@@ -70,7 +70,7 @@ export function DetailHeader(props: { back: string; title: string; subtitle: str
 	return (
 		<div class="flex items-center justify-between mb-8">
 			<div class="flex items-center space-x-4">
-				<a href={props.back} class="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Volver">
+				<a href={props.back} class="p-2 rounded-lg hover:bg-gray-100" aria-label="Volver">
 					<Icon name="ArrowLeft" size={20} class="text-gray-600" />
 				</a>
 				<div>
@@ -129,7 +129,7 @@ export function CustomerCard(props: { customer: CustomerRef | CustomerDoc; showV
 				{props.showViewButton !== false && (
 					<a
 						href={`/customers/${customer.id}`}
-						class="inline-flex items-center space-x-2 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+						class="inline-flex items-center space-x-2 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
 					>
 						<Icon name="User" size={16} />
 						<span>Ver Detalles</span>
@@ -319,13 +319,14 @@ export function SearchBox(props: { action: string; value: string; placeholder: s
 					name="q"
 					value={props.value}
 					placeholder={props.placeholder}
+					autocomplete="off"
 					autofocus
-					class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm"
+					class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl bg-white"
 				/>
 				{props.value && (
 					<a
 						href={props.action}
-						class="absolute inset-y-0 right-0 pr-3 flex items-center hover:text-gray-600 transition-colors"
+						class="absolute inset-y-0 right-0 pr-3 flex items-center hover:text-gray-600"
 						aria-label="Limpiar búsqueda"
 					>
 						<Icon name="X" size={20} class="text-gray-400" />

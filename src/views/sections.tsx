@@ -69,14 +69,14 @@ export function DashboardPage() {
 					{modules.map((m) => (
 						<a
 							href={m.href}
-							class="group bg-white rounded-xl shadow-lg border border-gray-100 p-6 hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+							class="group bg-white rounded-xl border border-gray-100 p-6"
 						>
 							<div class="flex items-start space-x-4">
-								<div class={`p-3 bg-gradient-to-br ${m.color} rounded-xl text-white shadow-lg`}>
+								<div class={`p-3 bg-gradient-to-br ${m.color} rounded-xl text-white`}>
 									<Icon name={m.icon} size={24} />
 								</div>
 								<div class="flex-1">
-									<h3 class="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">{m.name}</h3>
+									<h3 class="font-semibold text-gray-900 group-hover:text-blue-600">{m.name}</h3>
 								</div>
 							</div>
 						</a>
@@ -134,7 +134,7 @@ function ResultCard(props: { href: string; heading: Child; children: Child }) {
 	return (
 		<a
 			href={props.href}
-			class={`block ${card} hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer`}
+			class={`block ${card} cursor-pointer`}
 		>
 			<div class="flex items-start justify-between">
 				<div class="flex-1">
@@ -142,7 +142,7 @@ function ResultCard(props: { href: string; heading: Child; children: Child }) {
 					<div class="grid grid-cols-1 md:grid-cols-3 gap-4">{props.children}</div>
 				</div>
 				<div class="flex items-center space-x-2">
-					<span class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+					<span class="p-2 rounded-lg hover:bg-gray-100">
 						<Icon name="Eye" size={16} class="text-gray-600" />
 					</span>
 				</div>
@@ -443,7 +443,7 @@ export function SectionPage(props: { section: Section; query: string; result: Se
 			</div>
 
 			{result?.error && (
-				<div class="bg-white rounded-xl shadow-lg border border-red-200 bg-red-50 p-6">
+				<div class="bg-white rounded-xl border border-red-200 bg-red-50 p-6">
 					<div class="flex items-center space-x-3">
 						<div class="w-2 h-2 bg-red-500 rounded-full"></div>
 						<p class="text-red-700">{result.error}</p>
@@ -456,7 +456,7 @@ export function SectionPage(props: { section: Section; query: string; result: Se
 					<div class="space-y-4">
 						{result.hits.map((hit) => s.card(hit))}
 						{result.hits.length === 0 && (
-							<div class="bg-white rounded-xl shadow-lg border border-gray-100 p-12 text-center">
+							<div class="bg-white rounded-xl border border-gray-100 p-12 text-center">
 								<Icon name="Search" size={48} class="text-gray-400 mx-auto mb-4" />
 								<h3 class="text-lg font-medium text-gray-900 mb-2">{s.emptyTitle}</h3>
 								<p class="text-gray-600">{s.emptyText(query)}</p>

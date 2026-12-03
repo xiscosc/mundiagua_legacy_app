@@ -29,7 +29,7 @@ export function Layout(props: { title: string; path: string; children: Child }) 
 
 					<label for="mobile-menu" class="lg:hidden fixed inset-0 z-50 bg-black/50 hidden peer-checked:block"></label>
 
-					<div class="fixed inset-y-0 left-0 z-50 w-64 bg-white lg:bg-white/80 lg:backdrop-blur-sm shadow-lg border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 -translate-x-full peer-checked:translate-x-0">
+					<div class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform lg:translate-x-0 -translate-x-full peer-checked:translate-x-0">
 						<div class="flex flex-col h-full">
 							<div class="flex items-center justify-between p-6 border-b border-gray-200">
 								<div class="flex items-center space-x-3">
@@ -51,7 +51,7 @@ export function Layout(props: { title: string; path: string; children: Child }) 
 									href="http://gmail.mundiaguabalear.com"
 									target="_blank"
 									rel="noopener noreferrer"
-									class="mb-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 text-xs font-medium hover:bg-red-100 transition-colors"
+									class="mb-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700 text-xs font-medium hover:bg-red-100"
 								>
 									<Icon name="Mail" size={14} class="shrink-0" />
 									<span>Gmail Mundiagua</span>
@@ -59,7 +59,7 @@ export function Layout(props: { title: string; path: string; children: Child }) 
 								{NAVIGATION.map((item) => (
 									<a
 										href={item.href}
-										class={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+										class={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium ${
 											isCurrent(props.path, item.href) ? 'bg-blue-100 text-blue-700' : 'text-gray-700 hover:bg-gray-100'
 										}`}
 									>
