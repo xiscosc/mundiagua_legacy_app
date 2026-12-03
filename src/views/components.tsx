@@ -309,19 +309,20 @@ export function AddressCard(props: { address: Address; customer: CustomerRef }) 
 
 export function SearchBox(props: { action: string; value: string; placeholder: string }) {
 	return (
-		<form action={props.action} method="get" class="relative">
+		<form action={props.action} method="get" role="search" class="relative">
 			<div class="relative">
 				<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
 					<Icon name="Search" size={20} class="text-gray-400" />
 				</div>
 				<input
-					type="text"
+					type="search"
 					name="q"
 					value={props.value}
 					placeholder={props.placeholder}
 					autocomplete="off"
+					data-1p-ignore
 					autofocus
-					class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl bg-white"
+					class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-xl bg-white [&::-webkit-search-cancel-button]:appearance-none"
 				/>
 				{props.value && (
 					<a
