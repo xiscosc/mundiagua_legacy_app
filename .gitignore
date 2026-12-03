@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars*
+worker-configuration.d.ts
+
+# Generated from the production dump: contains customer personal data. Never commit.
+build/
+*.sql
+.DS_Store
+public/styles.css

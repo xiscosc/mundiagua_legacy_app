@@ -1,0 +1,27 @@
+{
+  "name": "mundiagua-legacy-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build:css": "tailwindcss -i src/styles.css -o public/styles.css --minify",
+    "deploy": "wrangler deploy",
+    "check": "wrangler types && tsc --noEmit",
+    "db:build": "node scripts/build-db.ts",
+    "db:load:local": "wrangler d1 execute DB --local --file build/1-docs.sql && wrangler d1 execute DB --local --file build/2-search.sql",
+    "db:load:remote": "wrangler d1 execute DB --remote --file build/1-docs.sql && wrangler d1 execute DB --remote --file build/2-search.sql"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "lucide-static": "^1.86.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
