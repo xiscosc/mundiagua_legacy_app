@@ -2,6 +2,7 @@
   "name": "mundiagua-legacy-app",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.6.0",
   "scripts": {
     "dev": "wrangler dev",
     "build:css": "tailwindcss -i src/styles.css -o public/styles.css --minify",
